@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Productos - Inventa</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <div class="navbar">
+        <a th:href="@{/}" class="brand">🛒 Inventa</a>
+        <nav>
+            <a th:href="@{/clientes}">Clientes</a>
+            <a th:href="@{/productos}">Productos</a>
+            <a th:href="@{/ventas}">Ventas</a>
+        </nav>
+    </div>
+    <div class="container">
+        <div th:if="${mensaje}" class="alert" th:classappend="'alert-' + ${tipo}" th:text="${mensaje}"></div>
+        <div class="card">
+            <h2>📦 Gestión de Productos</h2>
+            <a th:href="@{/productos/nuevo}" class="btn btn-primary" style="margin-bottom:15px;">+ Nuevo Producto</a>
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${productos}">
+                        <td th:text="${p.idProducto}"></td>
+                        <td th:text="${p.nombre}"></td>
+                        <td th:text="${p.categoria ?: '-'}"></td>
+                        <td th:text="${'$' + #numbers.formatDecimal(p.precio, 0, 'COMMA', 2, 'POINT')}"></td>
+                        <td>
+                            <span th:text="${p.stock}"
+                                  th:style="${p.stock <= 5} ? 'color:#ea4335; font-weight:bold' : 'color:#34a853; font-weight:bold'"></span>
+                        </td>
+                        <td class="actions">
+                            <a th:href="@{/productos/editar/{id}(id=${p.idProducto})}" class="btn btn-warning">Editar</a>
+                            <a th:href="@{/productos/eliminar/{id}(id=${p.idProducto})}" class="btn btn-danger"
+                               onclick="return confirm('¿Eliminar este producto?')">Eliminar</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(productos)}">
+                        <td colspan="6" style="text-align:center; color:#aaa;">No hay productos registrados</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

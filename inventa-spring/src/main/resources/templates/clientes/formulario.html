@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Cliente - Inventa</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <div class="navbar">
+        <a th:href="@{/}" class="brand">🛒 Inventa</a>
+        <nav>
+            <a th:href="@{/clientes}">Clientes</a>
+            <a th:href="@{/productos}">Productos</a>
+            <a th:href="@{/ventas}">Ventas</a>
+        </nav>
+    </div>
+    <div class="container">
+        <div class="card">
+            <h2 th:text="${cliente.idCliente != 0} ? '✏️ Editar Cliente' : '➕ Nuevo Cliente'"></h2>
+            <form th:action="@{/clientes/guardar}" th:object="${cliente}" method="post">
+                <input type="hidden" th:field="*{idCliente}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nombre *</label>
+                        <input type="text" th:field="*{nombre}" required maxlength="100" placeholder="Ej: Carlos">
+                    </div>
+                    <div class="form-group">
+                        <label>Apellido *</label>
+                        <input type="text" th:field="*{apellido}" required maxlength="100" placeholder="Ej: Ramírez">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Documento *</label>
+                    <input type="text" th:field="*{documento}" required maxlength="20" placeholder="Ej: 1020304050">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Correo</label>
+                        <input type="email" th:field="*{correo}" placeholder="Ej: correo@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="text" th:field="*{telefono}" placeholder="Ej: 3101234567">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Dirección</label>
+                    <input type="text" th:field="*{direccion}" placeholder="Ej: Calle 10 # 5-20">
+                </div>
+                <div style="display:flex; gap:10px; margin-top:10px;">
+                    <button type="submit" class="btn btn-success">
+                        <span th:text="${cliente.idCliente != 0} ? '💾 Actualizar' : '✅ Registrar'"></span>
+                    </button>
+                    <a th:href="@{/clientes}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

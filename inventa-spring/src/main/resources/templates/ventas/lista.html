@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ventas - Inventa</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <div class="navbar">
+        <a th:href="@{/}" class="brand">🛒 Inventa</a>
+        <nav>
+            <a th:href="@{/clientes}">Clientes</a>
+            <a th:href="@{/productos}">Productos</a>
+            <a th:href="@{/ventas}">Ventas</a>
+        </nav>
+    </div>
+    <div class="container">
+        <div th:if="${mensaje}" class="alert" th:classappend="'alert-' + ${tipo}" th:text="${mensaje}"></div>
+        <div class="card">
+            <h2>💰 Gestión de Ventas</h2>
+            <a th:href="@{/ventas/nueva}" class="btn btn-primary" style="margin-bottom:15px;">+ Nueva Venta</a>
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th><th>Acciones</th></tr>
+                </thead>
+                <tbody>
+                    <tr th:each="v : ${ventas}">
+                        <td th:text="${v.idVenta}"></td>
+                        <td th:text="${v.cliente.nombre + ' ' + v.cliente.apellido}"></td>
+                        <td th:text="${#temporals.format(v.fechaVenta, 'dd/MM/yyyy HH:mm')}"></td>
+                        <td th:text="${'$' + #numbers.formatDecimal(v.total, 0, 'COMMA', 2, 'POINT')}"></td>
+                        <td><span th:text="${v.estado}" th:style="${v.estado == 'ACTIVA'} ? 'color:#34a853; font-weight:bold' : 'color:#ea4335; font-weight:bold'"></span></td>
+                        <td class="actions">
+                            <a th:href="@{/ventas/detalle/{id}(id=${v.idVenta})}" class="btn btn-primary">Ver</a>
+                            <a th:if="${v.estado == 'ACTIVA'}" th:href="@{/ventas/anular/{id}(id=${v.idVenta})}" class="btn btn-warning" onclick="return confirm('¿Anular esta venta?')">Anular</a>
+                            <a th:href="@{/ventas/eliminar/{id}(id=${v.idVenta})}" class="btn btn-danger" onclick="return confirm('¿Eliminar esta venta?')">Eliminar</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(ventas)}">
+                        <td colspan="6" style="text-align:center; color:#aaa;">No hay ventas registradas</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

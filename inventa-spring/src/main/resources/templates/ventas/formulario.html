@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva Venta - Inventa</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <div class="navbar">
+        <a th:href="@{/}" class="brand">🛒 Inventa</a>
+        <nav>
+            <a th:href="@{/clientes}">Clientes</a>
+            <a th:href="@{/productos}">Productos</a>
+            <a th:href="@{/ventas}">Ventas</a>
+        </nav>
+    </div>
+    <div class="container">
+        <div class="card">
+            <h2>➕ Nueva Venta</h2>
+            <form th:action="@{/ventas/guardar}" method="post" id="formVenta">
+                <div class="form-group">
+                    <label>Cliente *</label>
+                    <select name="idCliente" required>
+                        <option value="">-- Seleccionar cliente --</option>
+                        <option th:each="c : ${clientes}" th:value="${c.idCliente}" th:text="${c.nombre + ' ' + c.apellido + ' - ' + c.documento}"></option>
+                    </select>
+                </div>
+                <h3 style="margin: 20px 0 10px; color:#555;">Productos</h3>
+                <div id="detalles">
+                    <div class="detalle-row" id="filaPlantilla">
+                        <div class="form-group">
+                            <label>Producto *</label>
+                            <select name="idsProducto" required onchange="calcularTotal()">
+                                <option value="">-- Seleccionar --</option>
+                                <option th:each="p : ${productos}" th:value="${p.idProducto}"
+                                        th:text="${p.nombre + ' - $' + p.precio + ' (Stock: ' + p.stock + ')'}"
+                                        th:attr="data-precio=${p.precio}"></option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Cantidad *</label>
+                            <input type="number" name="cantidades" min="1" value="1" required onchange="calcularTotal()">
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button type="button" class="btn btn-danger" onclick="eliminarFila(this)">✕</button>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="agregarProducto()" style="margin-top:5px;">+ Agregar producto</button>
+                <div class="total-box">Total: $<span id="totalVenta">0.00</span></div>
+                <div style="display:flex; gap:10px; margin-top:20px;">
+                    <button type="submit" class="btn btn-success">✅ Registrar Venta</button>
+                    <a th:href="@{/ventas}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        function agregarProducto() {
+            const clon = document.getElementById('filaPlantilla').cloneNode(true);
+            clon.removeAttribute('id');
+            clon.querySelector('select[name="idsProducto"]').value = '';
+            clon.querySelector('input[name="cantidades"]').value = 1;
+            document.getElementById('detalles').appendChild(clon);
+        }
+        function eliminarFila(btn) {
+            if (document.querySelectorAll('.detalle-row').length > 1) { btn.closest('.detalle-row').remove(); calcularTotal(); }
+        }
+        function calcularTotal() {
+            let total = 0;
+            document.querySelectorAll('.detalle-row').forEach(fila => {
+                const select = fila.querySelector('select[name="idsProducto"]');
+                const cantidad = fila.querySelector('input[name="cantidades"]');
+                if (select && select.selectedOptions[0] && cantidad) {
+                    const precio = parseFloat(select.selectedOptions[0].getAttribute('data-precio')) || 0;
+                    total += precio * (parseInt(cantidad.value) || 0);
+                }
+            });
+            document.getElementById('totalVenta').textContent = total.toLocaleString('es-CO', {minimumFractionDigits: 2});
+        }
+    </script>
+</body>
+</html>

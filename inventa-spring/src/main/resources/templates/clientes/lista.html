@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Clientes - Inventa</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <div class="navbar">
+        <a th:href="@{/}" class="brand">🛒 Inventa</a>
+        <nav>
+            <a th:href="@{/clientes}">Clientes</a>
+            <a th:href="@{/productos}">Productos</a>
+            <a th:href="@{/ventas}">Ventas</a>
+        </nav>
+    </div>
+    <div class="container">
+        <div th:if="${mensaje}" class="alert" th:classappend="'alert-' + ${tipo}" th:text="${mensaje}"></div>
+        <div class="card">
+            <h2>👥 Gestión de Clientes</h2>
+            <a th:href="@{/clientes/nuevo}" class="btn btn-primary" style="margin-bottom:15px;">+ Nuevo Cliente</a>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Nombre</th><th>Documento</th><th>Correo</th><th>Teléfono</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="c : ${clientes}">
+                        <td th:text="${c.idCliente}"></td>
+                        <td th:text="${c.nombre + ' ' + c.apellido}"></td>
+                        <td th:text="${c.documento}"></td>
+                        <td th:text="${c.correo ?: '-'}"></td>
+                        <td th:text="${c.telefono ?: '-'}"></td>
+                        <td class="actions">
+                            <a th:href="@{/clientes/editar/{id}(id=${c.idCliente})}" class="btn btn-warning">Editar</a>
+                            <a th:href="@{/clientes/eliminar/{id}(id=${c.idCliente})}" class="btn btn-danger"
+                               onclick="return confirm('¿Eliminar este cliente?')">Eliminar</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(clientes)}">
+                        <td colspan="6" style="text-align:center; color:#aaa;">No hay clientes registrados</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

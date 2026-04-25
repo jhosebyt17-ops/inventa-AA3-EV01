@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventa - Sistema de Ventas</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <div class="navbar">
+        <a th:href="@{/}" class="brand">🛒 Inventa</a>
+        <nav>
+            <a th:href="@{/clientes}">Clientes</a>
+            <a th:href="@{/productos}">Productos</a>
+            <a th:href="@{/ventas}">Ventas</a>
+        </nav>
+    </div>
+    <div class="container">
+        <div class="card">
+            <h2>Bienvenido al Sistema de Ventas Inventa</h2>
+            <p style="color:#777; margin-bottom:20px;">Gestiona tus clientes, productos y ventas desde un solo lugar.</p>
+            <div class="home-cards">
+                <a th:href="@{/clientes}" class="home-card">
+                    <div class="icon">👥</div>
+                    <h3>Clientes</h3>
+                    <p>Registra y gestiona la información de tus clientes</p>
+                </a>
+                <a th:href="@{/productos}" class="home-card">
+                    <div class="icon">📦</div>
+                    <h3>Productos</h3>
+                    <p>Administra tu inventario y catálogo de productos</p>
+                </a>
+                <a th:href="@{/ventas}" class="home-card">
+                    <div class="icon">💰</div>
+                    <h3>Ventas</h3>
+                    <p>Registra y consulta todas las ventas realizadas</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
